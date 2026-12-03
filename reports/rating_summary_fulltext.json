@@ -1,0 +1,45 @@
+{
+  "accounting": {
+    "agree": 1613,
+    "disagree": 40,
+    "final_missing_excluded": 1,
+    "no_parseable_answer": 1,
+    "one_pass_unparseable": 1,
+    "pass_agreement": 0.9758,
+    "rated": 1654,
+    "third_pass_answers": 40,
+    "two_parseable_passes": 1653
+  },
+  "calls": 3349,
+  "input_tokens": 6563533,
+  "model": "claude-sonnet-5-5",
+  "output_tokens": 13408,
+  "prompt_version": "rubric-v3-full",
+  "served_models": [
+    "claude-sonnet-5-5"
+  ],
+  "share_by_year_route": {
+    "2019|title cue": {
+      "n": 46,
+      "share": 0.0652
+    },
+    "2024|platform level": {
+      "n": 486,
+      "share": 0.5597
+    },
+    "2024|title cue": {
+      "n": 137,
+      "share": 0.4015
+    },
+    "2026|platform level": {
+      "n": 489,
+      "share": 0.5378
+    },
+    "2026|title cue": {
+      "n": 495,
+      "share": 0.4
+    }
+  },
+  "text_chars": 8000,
+  "usd_at_list_price": 13.261
+}

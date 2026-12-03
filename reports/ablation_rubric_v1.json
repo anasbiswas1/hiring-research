@@ -1,0 +1,106 @@
+{
+  "development_set": {
+    "agreement": 0.686,
+    "by_block": {
+      "LinkedIn2024": {
+        "agreement": 0.85,
+        "block": "LinkedIn2024",
+        "fn": 0,
+        "fp": 6,
+        "human_positive": 14,
+        "kappa": 0.7,
+        "model": "claude-sonnet-5-5",
+        "n": 40,
+        "precision": 0.7,
+        "rater_positive": 20,
+        "recall": 1.0,
+        "tn": 20,
+        "tp": 14
+      },
+      "Monster2019": {
+        "agreement": 0.5434782608695652,
+        "block": "Monster2019",
+        "fn": 0,
+        "fp": 21,
+        "human_positive": 2,
+        "kappa": 0.08695652173913038,
+        "model": "claude-sonnet-5-5",
+        "n": 46,
+        "precision": 0.08695652173913043,
+        "rater_positive": 23,
+        "recall": 1.0,
+        "tn": 23,
+        "tp": 2
+      }
+    },
+    "fn": 0,
+    "fp": 27,
+    "kappa": 0.3721,
+    "n": 86,
+    "tn": 43,
+    "tp": 16
+  },
+  "pool_shares": [
+    {
+      "Effective n": 11.0,
+      "Selection": "title cue",
+      "Share": "50.0%",
+      "Template-corrected 95% CI": "16.1 to 72.2%",
+      "Year (source)": "2019 (Monster USA)",
+      "n rated (templates)": "46 (31)"
+    },
+    {
+      "Effective n": 481.0,
+      "Selection": "platform level",
+      "Share": "33.6%",
+      "Template-corrected 95% CI": "29.3 to 37.9%",
+      "Year (source)": "2024 (LinkedIn)",
+      "n rated (templates)": "500 (488)"
+    },
+    {
+      "Effective n": 140.0,
+      "Selection": "title cue",
+      "Share": "15.6%",
+      "Template-corrected 95% CI": "9.9 to 21.8%",
+      "Year (source)": "2024 (LinkedIn)",
+      "n rated (templates)": "141 (137)"
+    },
+    {
+      "Effective n": 456.0,
+      "Selection": "platform level",
+      "Share": "39.7%",
+      "Template-corrected 95% CI": "35.2 to 44.1%",
+      "Year (source)": "2026 (LinkedIn)",
+      "n rated (templates)": "499 (481)"
+    },
+    {
+      "Effective n": 438.0,
+      "Selection": "title cue",
+      "Share": "16.2%",
+      "Template-corrected 95% CI": "12.8 to 19.7%",
+      "Year (source)": "2026 (LinkedIn)",
+      "n rated (templates)": "500 (471)"
+    },
+    {
+      "Effective n": NaN,
+      "Selection": "all routes, weighted by pool size",
+      "Share": "30.6%",
+      "Template-corrected 95% CI": "26.9 to 34.3%",
+      "Year (source)": "2024 (LinkedIn)",
+      "n rated (templates)": "641 (625)"
+    },
+    {
+      "Effective n": NaN,
+      "Selection": "all routes, weighted by pool size",
+      "Share": "33.7%",
+      "Template-corrected 95% CI": "30.2 to 37.1%",
+      "Year (source)": "2026 (LinkedIn)",
+      "n rated (templates)": "999 (951)"
+    }
+  ],
+  "prompt_version": "rubric-v1 (six-part rubric without reading rules, opening window)",
+  "source_commits": {
+    "pool_shares": "f6d121e",
+    "validation": "fd80cab"
+  }
+}

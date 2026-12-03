@@ -1,0 +1,18 @@
+{
+  "agreement": 0.8918918918918919,
+  "block": "heldout_LinkedIn2024",
+  "fn": 0,
+  "fp": 4,
+  "human_positive": 22,
+  "kappa": 0.7658227848101266,
+  "model": "claude-sonnet-5-5",
+  "n": 37,
+  "n_compared": 37,
+  "n_labelled": 40,
+  "precision": 0.8461538461538461,
+  "prompt_version": "rubric-v3-full",
+  "rater_positive": 26,
+  "recall": 1.0,
+  "tn": 11,
+  "tp": 22
+}

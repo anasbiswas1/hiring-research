@@ -1,0 +1,41 @@
+fid,ad_id,title,route,fulltext_senior,items_fulltext,note,title_leak
+F-001,55dbc33905338065,Wordpress Developer,platform level,0,,under the supervision of the Software Architect; 'ability to work independently' in qualifications only,False
+F-002,b4eddcaf7eea285f,Python Software Engineer,platform level,1,A,'Produces architecture and design artifacts for complex applications while being accountable for ensuring design constraints are met',False
+F-003,a256848744abcdc9,Software Engineer (Local to Michigan),platform level,0,,integration work; no rubric item,False
+F-004,dbbf40392f278adb,"Internship, Android Engineer, Mobile Software (Fall 2024)",title cue,0,,internship programme description; lifecycle list,False
+F-005,ae5623efe3a40b0e,Cobol Developer,platform level,0,,"84/60 months experience requirements incl. managing staff; experience, not an assigned responsibility",False
+F-006,9d868ee4df5f0f9a,Java Full Stack Developer,platform level,0,,individual contributor; experience list,False
+F-007,3ebfe01f7ef9fa7f,Software Development Engineer 2,platform level,0,,generic occupational text; 'direct others' as an alternative within a duty,False
+F-008,6bb4e4065fb60c96,React Native developer,platform level,1,L,'You will own the full stack'; 'Ownership- run with this and take it end to end'; SDE III,False
+F-009,2453762522d5e675,Job Developer,platform level,0,,non-software role (job placement); routine employer contact,True
+F-010,e0c10f6ab9542db6,Software Engineer,platform level,1,A,"'develops conceptual, logical and physical architectures ... required for business solution delivery'",False
+F-011,130378eef00ef26b,Database Developer,platform level,0,,feeds and reports; collaboration with an internal team,False
+F-012,3c22d4302062b62a,Java Developer Contract,platform level,1,U,'Must be able to work independently; receive minimal guidance',False
+F-013,8743383592a6bfd4,PHP Developer,platform level,1,"K,L",'leading requirements gathering'; 'Gathering information from consumer about program functionality',False
+F-014,689fb4bc01ab5326,Volunteer: Next.js Developer (Full Stack),platform level,0,,volunteer post; implementation duties,False
+F-015,9e26af6a88d6c22e,Software Development Engineer II,platform level,0,,model and script development,False
+F-016,6d13958a4b230fc1,Data Platform Engineer Data Mesh/Virtualization,platform level,1,L,'account for others' developmental activities'; 'Influence and improve customer satisfaction',False
+F-017,f38efc3f7e9f5e2f,Cyber Security Software Engineer,platform level,1,L,"'50% leadership lead experience, 50% hands-on coding' describes the role",False
+F-018,05bf9cdd8a64a8a2,Hybrid Junior Java Backend Developer,title cue,0,,264 characters; requirements only,False
+F-019,52f5ddb971a3c519,React Developer,platform level,1,L,"'Take ownership of the full development lifecycle, from initial concept to deployment and beyond'",False
+F-020,307f69d6c03c7407,"Software Engineer I, AIX",title cue,0,,task-level ownership and estimation,False
+F-021,8085b7024f65c210,SAP Hybris Commerce developer,platform level,1,"K,L",'Lead client discussions'; 'Provide consultation to client stakeholders',False
+F-022,cd85b1a5a4ed08e4,Splunk / Python Engineer,platform level,1,A,'Design computer security architecture and develop detailed cyber security designs',False
+F-023,12539bf229ce5280,Business Intelligence Developer,platform level,0,,'ability to work independently' as a requirement; report and model design,False
+F-024,eb21bc2872e29d2f,Mobile Engineer,platform level,0,,non-software role (building maintenance engineer),True
+F-025,8ce6b3bd167ca2b0,Java Developer,platform level,0,,"'Responsible for overall design, development, ... and maintenance of services' is a lifecycle list",False
+F-026,4194cf601086df40,DevOps Engineer,platform level,1,"K,L",'direct App SMEs'; 'brokering their prioritization'; 'influence across multiple levels',False
+F-027,f71524956cc54725,Angular Developer,platform level,1,"L,S",'Provide creative leadership'; 'Create and maintain user interface and visual design standards',False
+F-028,31243cc54764c045,"Associate, Merchandise Product Developer (UP&E)",title cue,1,"L,M",non-software role (retail merchandise); 'leadership and development of direct reports',True
+F-029,e2e022e34c1c2f80,RatingsDirect Software Development Intern,title cue,0,,intern; lifecycle list; stakeholder collaboration only,False
+F-030,44082fb8d02a5b9f,DevOps Engineer,platform level,1,A,"'Design and implement robust, scalable, and high-availability server architectures'",False
+F-031,69d845c8b3423904,Software Engineering Intern - Summer 2024,title cue,0,,intern; helps scope features,False
+F-032,b845c8fc49d72689,Full Stack Engineer,platform level,1,"M,U",'Assign tasks to junior developers and provide technical guidance and oversight'; 'works well with minimal supervision',False
+F-033,27017a42f445d2e8,Image Right Developer,platform level,1,M,'Will serve as a mentor and be responsible for KT',False
+F-034,8cf52ca1fc947ff8,React Developer,platform level,0,,961 characters; agency boilerplate,False
+F-035,02c1044caf7d9ffd,Solution Developer/Power Platform Developer,platform level,1,"L,M,K",'Perform lead developer role'; 'Provide technical leadership'; 'guidance and training to less experienced developers',False
+F-036,4354995053572b5a,Full Stack Java Developer,platform level,1,A,'making system design decisions'; 'involvement with users to define system scope',False
+F-037,ee1d6bf416921e1a,Full Stack Software Developer,platform level,1,"L,M",'Lead and mentor junior engineers and provide oversite and guidance',False
+F-038,de6b331c542599e1,Mobile Application Developer,platform level,0,,plans and evaluates a proof of concept; collaboration,False
+F-039,57838a63819b243c,Full-Stack Engineer Intern (Unpaid),title cue,0,,unpaid intern; ideas and contributions,False
+F-040,25d9c223c09a81c3,Cloud Developer,platform level,1,"L,S,K,A","'directing technical work for vendor partnerships, provide technical leadership'; 'Responsible for defining the policy for ... cloud-hosted infrastructure'",False

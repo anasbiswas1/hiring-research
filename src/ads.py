@@ -13,7 +13,8 @@ from pathlib import Path
 
 import pandas as pd
 
-OPENING_CHARS = 700          # characters of the description shown to the rater (paper: first 500 to 700)
+OPENING_CHARS = 700          # opening window used by the first measurement (notebook 02)
+TEXT_CHARS = 8000            # full-text window used by the final measurement (notebook 06): 95% of advertisements fit whole
 SUBSET_COLUMNS = ["ad_id", "year", "source", "title", "desc"]
 
 _WS = re.compile(r"\s+")
@@ -33,8 +34,13 @@ def ad_id(title, desc) -> str:
 
 
 def opening(title, desc, n_chars: int = OPENING_CHARS) -> str:
-    """The text the rater reads: the title and the first n_chars of the description."""
-    return f"Title: {clean_text(title)}\n\nAdvertisement (opening): {clean_text(desc)[:n_chars]}"
+    """The text the rater reads: the title and the first n_chars of the description.
+
+    The label says 'opening' only when the description was actually cut.
+    """
+    text = clean_text(desc)
+    label = "Advertisement (opening)" if len(text) > n_chars else "Advertisement"
+    return f"Title: {clean_text(title)}\n\n{label}: {text[:n_chars]}"
 
 
 def make_subset(df: pd.DataFrame, year: int, source: str,

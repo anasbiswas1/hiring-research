@@ -1,0 +1,18 @@
+{
+  "agreement": 0.9565217391304348,
+  "block": "dev_Monster2019",
+  "fn": 1,
+  "fp": 1,
+  "human_positive": 3,
+  "kappa": 0.6434108527131783,
+  "model": "claude-sonnet-5-5",
+  "n": 46,
+  "n_compared": 46,
+  "n_labelled": 46,
+  "precision": 0.6666666666666666,
+  "prompt_version": "rubric-v3-full",
+  "rater_positive": 3,
+  "recall": 0.6666666666666666,
+  "tn": 42,
+  "tp": 2
+}

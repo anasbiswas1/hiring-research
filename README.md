@@ -32,3 +32,11 @@ that carries an explicit senior cue. The 2024 pool is rebuilt from the raw datas
 
 ## License
 MIT
+
+## Full-text measurement (notebook 06, the paper's final numbers)
+- `reports/ratings_<model>_fulltext.csv`, `rating_summary_fulltext.json`: every advertisement of the notebook 02 sample re-rated on the whole text (up to 8,000 characters) with prompt version `rubric-v3-full`; an advertisement with no parseable answer is excluded (`excluded_fulltext.csv`).
+- `reports/title_exclusion_v2.json`, `pool_sizes_fulltext.csv`: title exclusion rule 2 (non-software roles found in the audit) and the recomputed stratum sizes.
+- `reports/window_comparison.json`: opening-window versus full-text shares on the same advertisements.
+- `reports/validation_fulltext_*.json`, `validation_fulltext_labels.csv`, `validation_fulltext_fresh_heldout_2024.csv`: agreement with full-text labels on the development set, the earlier held-out set and a fresh held-out set drawn before the run.
+- `reports/table2_fulltext.csv`, `results_fulltext.json`, `figures/fig2_prevalence_fulltext.png`: the paper's Table II and Fig. 2.
+- `reports/validation_*_opening.*`, `ablation_rubric_v1.json`: the opening-window held-out record and the no-rules ablation, kept for the paper's ablation table.

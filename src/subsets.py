@@ -41,7 +41,11 @@ EXCLUDE = re.compile(
     r"|qa\s+engineer|qa\s*&|test\s+engineer|quality\s+engineer|sdet|in\s+test\b|tester"
     r"|project\s+manager|product\s+manager|program\s+manager|scrum\s+master"
     r"|technician|administrator|admin\b|help\s*desk|desktop\s+support"
-    r"|real\s+estate|property\s+developer|land\s+developer|game\s+designer|graphic\s+designer)\b", re.I)
+    r"|real\s+estate|property\s+developer|land\s+developer|game\s+designer|graphic\s+designer"
+    # rule version 2 (notebook 06): non-software roles found in the pools during the full-text audit
+    r"|inside\s+sales|sales\s*(?:&\s*)?applications?\s+engineer|field\s+application|marine\s+application"
+    r"|instructional|learning\s+experience|job\s+developer|merchandise|product\s+developer)\b", re.I)
+EXCLUDE_RULE_VERSION = 2
 
 JUNIOR = re.compile(
     r"\b(junior|jr\.?|graduate|grad|entry[\s-]?level|new\s+grad|early\s+career|trainee|intern|internship"

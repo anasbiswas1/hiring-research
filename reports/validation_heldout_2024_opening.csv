@@ -1,0 +1,41 @@
+hid,ad_id,title,route,human_senior,responsibilities,note,rater_final
+H-001,244578fb3e7ecf8e,Java Developer,platform level,1,A,design and implement microservices architecture (explicit architecture responsibility),1
+H-002,f68c0c8e310bb4e6,Modeling and Simulation Software Engineer (Associate or Experienced),title cue,0,,company boilerplate,0
+H-003,4b553cda66abf880,ETL Developer,platform level,0,,qualifications only,0
+H-004,19e3faf34f5eff8d,DevOps Engineer - Platform Services Team,platform level,0,,company boilerplate,0
+H-005,918bd07ae7836101,Endur Developer,platform level,1,K,works directly with stakeholders and business users to gather requirements and translate them into solutions,1
+H-006,64899b5e40506193,Java Developer,platform level,0,,requirements list; joins an existing team,0
+H-007,546b9cacfa7d9f59,"Software Engineer 1, Backend",title cue,0,,'drive the technical direction' describes the organisation; candidate builds and ships (borderline S),1
+H-008,3bf4b1bc339bf222,RightAngle CRTM Developer,platform level,1,"K,A",client-facing position; design custom extensions and integration interfaces,1
+H-009,5e9516953b6392b0,Oracle HCM Developer,platform level,0,,recruiter template; no duties,0
+H-010,0003533bad66f590,SAP Crystal Report Developer,platform level,0,,report and procedure development; implementation level,1
+H-011,6b0a852f272de80e,Applications Engineer,platform level,0,,company boilerplate,0
+H-012,9d9636e7a529f7db,IT Financial Software Applications Developer (Hybrid),platform level,1,"A,K",collaborates with clients to understand needs; drafts proposal and design of software; assesses feasibility within time and cost,1
+H-013,f67fc89b4cbec2f6,Intern - Front End Engineer,title cue,0,,internship; assists,0
+H-014,0c2f6c69deeaff72,"Junior Software Engineer, AI",title cue,0,,"RULE: 'design, develop, and implement' lifecycle list with cross-functional teams",0
+H-015,add006309f490dc2,Data Programmer Analyst,platform level,1,K,collaborates with business stakeholders to understand requirements and translate them into specifications; designs data solutions,1
+H-016,230e4d5cc4130d77,"Python Developer : Phoenix, AZ (Only Locals) : Long-Term Contract",platform level,0,,qualifications only,0
+H-017,a125235133d24b36,Jr Back End Developer - Dallas or Phoenix,title cue,0,,explicitly under guidance of senior developers,0
+H-018,834087e5f442eefb,Motorsports Junior Software Engineer,title cue,0,,junior role; learning,0
+H-019,341c4b8b2ab5caae,Inside Sales (B2B) Site Developer,platform level,0,,sales role; no rubric duty,0
+H-020,2e2fcfee09752708,ETL Developer,platform level,1,"L,A","responsible for managing design, development and support of critical enterprise BI environments; builds the data warehouse",1
+H-021,919cd4123506fc8a,iOS Software Engineer Intern (Creative Tools) - 2024 Summer (BS/MS),title cue,0,,company boilerplate; intern,0
+H-022,65d1e1daf3103bf3,Fullstack .NET/JavaScript Developer,platform level,1,"M,L,A",mentor other developers; guidance to engineering teams; strategise project plans; translate requirements into design,1
+H-023,26a8aba3627a8156,Power Platform Developer-Robotic Process Automation (RPA) Developer,platform level,0,,supports customers by automating processes; no stakeholder management stated,0
+H-024,99b7836bba67617f,Security Clearance Full Stack Engineer / React TypeScript,platform level,0,,requirements only (text says senior),0
+H-025,200fb01f97161413,Application Engineer,platform level,1,"L,K",project management with resource allocation; plans release calendars with stakeholders,1
+H-026,f796b2d0ed4fddcf,Cloud Backend Data QA (US. Citizenship Eligible Only),platform level,1,U,work independently and with little guidance,1
+H-027,25f59187f6f56cad,Sales Application Engineer - Remote,platform level,1,K,reviews customer specifications and determines project scope; recommends solutions to customers,1
+H-028,b7c53082fc9917c2,"Remote Backend Devloper (Golang, Postgres, Python)",platform level,1,A,instrumental in designing and optimising systems (text says senior),1
+H-029,6e0c4cc9f5143b2b,Software Engineer,platform level,1,U,self-starter requiring minimal direction and supervision; aids architecture development,1
+H-030,01fd0940bd97fefb,Application Engineer,platform level,0,,gathers functional requirements and supports processes; could start learning development,0
+H-031,4e3698d8bac557dd,Learning Experience Designer/Developer II,platform level,0,,instructional design; not a rubric duty,0
+H-032,7e3d16ab6d082f1b,Front End Developer,platform level,1,K,"BORDERLINE: gathers requirements from the ops and business client, develops and deploys",1
+H-033,eae7536a9b368f86,.Net Developer,platform level,1,A,designing and implementing client-side and server-side architecture (text says senior),1
+H-034,16bf42d5bc9c60e7,Software Engineer II,platform level,1,M,expected to help train other team members; delivers a defined part of a project,1
+H-035,dabce1656a4b4026,Software Development Engineer,platform level,0,,company boilerplate,0
+H-036,f83230f57da13c26,Colombia - Sitecore Developer,platform level,0,,"RULE: 'designing, developing, and maintaining' lifecycle list (text says senior)",1
+H-037,7fef49180302a36d,ETL Developer,platform level,0,,agency boilerplate,0
+H-038,e7efcb58f6e5ea5f,Google Dialogflow CX Developer,platform level,0,,"tool design approaches, configuration and coding; feature-level (borderline A)",1
+H-039,53ac3586525e9de2,SWE Intern,title cue,0,,unpaid internship; tasks,0
+H-040,8291fd2fb10a2b64,Java Developer,platform level,1,K,works closely with business team and stakeholders on requirements; 'design and develop systems' alone would not count,1

@@ -1,0 +1,41 @@
+{
+  "opening_chars": 700,
+  "strata": {
+    "2019|title cue": {
+      "n": 46,
+      "no_to_yes": 2,
+      "share_fulltext": 0.0652,
+      "share_opening": 0.0217,
+      "yes_to_no": 0
+    },
+    "2024|platform level": {
+      "n": 486,
+      "no_to_yes": 178,
+      "share_fulltext": 0.5597,
+      "share_opening": 0.2119,
+      "yes_to_no": 9
+    },
+    "2024|title cue": {
+      "n": 137,
+      "no_to_yes": 45,
+      "share_fulltext": 0.4015,
+      "share_opening": 0.0876,
+      "yes_to_no": 2
+    },
+    "2026|platform level": {
+      "n": 489,
+      "no_to_yes": 164,
+      "share_fulltext": 0.5378,
+      "share_opening": 0.2311,
+      "yes_to_no": 14
+    },
+    "2026|title cue": {
+      "n": 494,
+      "no_to_yes": 165,
+      "share_fulltext": 0.3988,
+      "share_opening": 0.0789,
+      "yes_to_no": 7
+    }
+  },
+  "text_chars": 8000
+}

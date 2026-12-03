@@ -104,7 +104,11 @@ def _serif_font() -> str:
 
 
 def fig2(res: dict, path: Path, dpi: int = 600) -> None:
-    """Share by year: junior-titled advertisements (filled) and platform-level selections (hollow)."""
+    """Share by year: junior-titled advertisements (filled) and platform-level selections (hollow).
+
+    Drawn at single-column width (3.45 in) and kept short (1.8 in) so the type stays at its
+    nominal size when the figure is placed in a two-column page.
+    """
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -112,12 +116,18 @@ def fig2(res: dict, path: Path, dpi: int = 600) -> None:
     strata = res["strata"]
     years = sorted({y for y, _ in strata})
     xs = {2019: 0.0, 2024: 1.5, 2026: 2.6}
-    fig, ax = plt.subplots(figsize=(3.45, 2.55))
+    fig, ax = plt.subplots(figsize=(3.45, 1.85))
     lows = [100 * s["cluster_ci"][0] for s in strata.values()]
+    highs = [100 * s["cluster_ci"][1] for s in strata.values()]
     ymin = max(0, 10 * int((min(lows) - 8) // 10))
+    ymax = int(min(100, 10 * (-(-(max(highs) + 8) // 10))))
     ax.axvspan(0.85, 3.15, color="#f0eee8", lw=0, zorder=0)
-    ax.text(3.08, ymin + 1.2, "generative-AI era (ChatGPT released Nov 2022)", ha="right", va="bottom", fontsize=6.3, color="#555555")
-    if ymin < 50:
+    era = "generative-AI era (ChatGPT, Nov 2022)"
+    if max(highs) < ymax - 12:   # room at the top: caption there, clear of the points
+        ax.text(3.08, ymax - 1.0, era, ha="right", va="top", fontsize=6.5, color="#555555")
+    else:
+        ax.text(3.08, ymin + 1.2, era, ha="right", va="bottom", fontsize=6.5, color="#555555")
+    if ymin < 50 < ymax:
         ax.axhline(50, color="#bbbbbb", lw=0.6, ls=":", zorder=0)
     style = {"title cue": dict(fmt="o", color="#2f5fc4", mfc="#2f5fc4", dx=-0.08, label="junior word in title"),
              "platform level": dict(fmt="s", color="#7a7a7a", mfc="white", dx=0.12, label="platform experience level only")}
@@ -135,15 +145,15 @@ def fig2(res: dict, path: Path, dpi: int = 600) -> None:
     for y in years:
         s = strata.get((y, "title cue")) or strata.get((y, "platform level"))
         n_t = strata[(y, "title cue")]["n_ads"] if (y, "title cue") in strata else 0
-        eff = f"\neffective ≈ {s['effective_n']:.0f}" if s["design_effect"] > 1.15 else ""
-        labels.append((xs.get(y, 0), f"{y}\n{SOURCE_LABEL.get(y, '')}\nn = {n_t}{eff}"))
+        eff = f", effective {s['effective_n']:.0f}" if s["design_effect"] > 1.15 else ""
+        labels.append((xs.get(y, 0), f"{y} {SOURCE_LABEL.get(y, '')}\nn = {n_t}{eff}"))
     ax.set_xticks([x for x, _ in labels])
     ax.set_xticklabels([t for _, t in labels], fontsize=7)
     ax.set_xlim(-0.45, 3.15)
-    ax.set_ylim(ymin, 100)
-    ax.set_yticks(range(ymin, 101, 10))
-    ax.set_ylabel("Junior software advertisements asking for\nat least one senior responsibility (%)", fontsize=7.6)
-    ax.legend(fontsize=6.5, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False, handletextpad=0.3, columnspacing=1.2)
+    ax.set_ylim(ymin, ymax)
+    ax.set_yticks(range(ymin, ymax + 1, 10 if ymax - ymin > 30 else 5))
+    ax.set_ylabel("Advertisements asking (%)", fontsize=7.5)
+    ax.legend(fontsize=7, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False, handletextpad=0.3, columnspacing=1.2)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.tick_params(labelsize=7.5, length=2.5)

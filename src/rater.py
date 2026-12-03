@@ -22,10 +22,10 @@ from pathlib import Path
 
 import pandas as pd
 
-from ads import OPENING_CHARS, opening
+from ads import OPENING_CHARS, TEXT_CHARS, opening
 
 MODEL = "claude-sonnet-5-5"
-PROMPT_VERSION = "rubric-v2"
+PROMPT_VERSION = "rubric-v3-full"   # rubric-v2 rules plus the two reading rules settled in the full-text audit; full advertisement text
 MAX_TOKENS = 8
 
 # Base prices per million tokens (input, output) used only for the spend projection.
@@ -54,14 +54,17 @@ RULES = (
     "- Item 5 counts only when the advertisement makes the candidate responsible for the design or "
     "architecture of a system, solution or platform. A generic list of lifecycle verbs such as "
     "'design, develop, test and maintain' or 'design, analyze and build software systems' does not count.\n"
-    "- Item 6 counts only when the advertisement says the candidate will work independently or with "
-    "minimal supervision; 'self-motivated' or 'proactive' alone does not count.\n"
+    "- Item 6 counts only when the advertisement says the work itself is done independently or with "
+    "minimal supervision or guidance. A personal attribute in a skills or qualifications list, such as "
+    "'ability to work independently', 'self-starter' or 'self-motivated', does not count.\n"
     "- Item 4 counts only when the candidate is asked to manage, influence or directly engage "
-    "stakeholders, clients or business leaders; routine collaboration with teammates, product owners "
-    "or testers does not count.\n"
+    "stakeholders, clients or business leaders in shaping requirements, decisions or priorities; routine "
+    "collaboration with teammates, product owners or testers, and routine customer-support or sales "
+    "contact, do not count.\n"
     "- Items 1 to 3 count only when the advertisement assigns that responsibility to the candidate.\n"
     "- A description of what the company, the team or its engineers in general do is not a "
-    "responsibility asked of the candidate. Years of experience or skills required are not responsibilities."
+    "responsibility asked of the candidate. Years of experience or skills required are not responsibilities, "
+    "and a title or level named in the text does not decide the answer: judge the responsibilities asked."
 )
 
 QUESTION = (
@@ -73,7 +76,7 @@ QUESTION = (
 )
 
 
-def user_message(title: str, desc: str, n_chars: int = OPENING_CHARS) -> str:
+def user_message(title: str, desc: str, n_chars: int = TEXT_CHARS) -> str:
     return QUESTION + opening(title, desc, n_chars)
 
 
@@ -86,7 +89,7 @@ def thinking_setting(model: str):
     return None
 
 
-def request_kwargs(model: str, title: str, desc: str, n_chars: int = OPENING_CHARS) -> dict:
+def request_kwargs(model: str, title: str, desc: str, n_chars: int = TEXT_CHARS) -> dict:
     kw = {
         "model": model,
         "max_tokens": MAX_TOKENS,
@@ -120,7 +123,7 @@ def estimate_tokens(text: str) -> int:
 
 
 def estimate_cost(ads: pd.DataFrame, passes: int, model: str = MODEL,
-                  n_chars: int = OPENING_CHARS) -> dict:
+                  n_chars: int = TEXT_CHARS) -> dict:
     """Rough projection: about four characters per token, MAX_TOKENS output per call."""
     per_call_in = [estimate_tokens(SYSTEM) + estimate_tokens(user_message(t, d, n_chars))
                    for t, d in zip(ads.title, ads.desc)]
@@ -208,7 +211,7 @@ def call_once(client, kwargs: dict, retries: int = 5, base_sleep: float = 2.0) -
 
 def rate_pass(client, ads: pd.DataFrame, pass_no: int, cache: RatingCache,
               model: str = MODEL, prompt_version: str = PROMPT_VERSION,
-              n_chars: int = OPENING_CHARS, limit: int | None = None,
+              n_chars: int = TEXT_CHARS, limit: int | None = None,
               only_ad_ids=None, progress_every: int = 25) -> int:
     """Rate every advertisement in `ads` once for pass `pass_no`; skip cached rows.
 
@@ -241,7 +244,7 @@ def finalize(cache: RatingCache, ads: pd.DataFrame, model: str = MODEL,
     """One row per advertisement: pass1, pass2, pass3, final label and flags.
 
     final = majority of the non-missing passes; a two-pass tie needs pass 3; an
-    advertisement with no parseable verdict at all is labelled 0 and flagged.
+    advertisement with no parseable verdict at all keeps a missing final and is flagged.
     """
     f = cache.frame(model, prompt_version)
     f = f[f.ad_id.isin(set(ads.ad_id))]
@@ -256,8 +259,8 @@ def finalize(cache: RatingCache, ads: pd.DataFrame, model: str = MODEL,
 
     def _final(row):
         votes = [v for v in (row.pass1, row.pass2, row.pass3) if pd.notna(v)]
-        if not votes:
-            return pd.Series({"final": 0, "n_votes": 0, "unstable": False, "malformed": True})
+        if not votes:  # no parseable answer in any pass: missing, excluded downstream, never counted as NO
+            return pd.Series({"final": pd.NA, "n_votes": 0, "unstable": False, "malformed": True})
         yes = sum(int(v) for v in votes)
         no = len(votes) - yes
         if yes == no:  # only possible with two votes and no tie-break yet
@@ -320,7 +323,7 @@ class _FakeMessages:
         if self.flaky_every and self.calls % self.flaky_every == 0:
             raise ConnectionError("simulated transient failure")
         text = kw["messages"][0]["content"]
-        body = text.split("Advertisement (opening):", 1)[-1]
+        body = re.split(r"Advertisement( \(opening\))?:", text, maxsplit=1)[-1]
         return _FakeResponse("YES" if _FAKE_CUES.search(body) else "NO", kw["model"], estimate_tokens(text))
 
 

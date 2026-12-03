@@ -1,0 +1,152 @@
+{
+  "duplication": [
+    {
+      "dup_rate": 0.326,
+      "largest_template": 12,
+      "n_ads": 46,
+      "n_templates": 31,
+      "top_template_share": 0.261,
+      "year": 2019
+    },
+    {
+      "dup_rate": 0.024,
+      "largest_template": 3,
+      "n_ads": 623,
+      "n_templates": 608,
+      "top_template_share": 0.005,
+      "year": 2024
+    },
+    {
+      "dup_rate": 0.049,
+      "largest_template": 7,
+      "n_ads": 984,
+      "n_templates": 936,
+      "top_template_share": 0.007,
+      "year": 2026
+    }
+  ],
+  "settings": {
+    "model": "claude-sonnet-5-5",
+    "n_boot": 20000,
+    "prompt_version": "rubric-v3-full",
+    "seed": 7,
+    "text_chars": 8000,
+    "threshold": 0.85,
+    "title_exclusion_rule_version": 2
+  },
+  "strata": {
+    "2019|title cue": {
+      "cluster_ci": [
+        0.0,
+        0.17142857142857143
+      ],
+      "design_effect": 1.4197048933283518,
+      "effective_n": 32.40109984558674,
+      "n_ads": 46,
+      "n_templates": 31,
+      "point": 0.06521739130434782
+    },
+    "2024|platform level": {
+      "cluster_ci": [
+        0.5142857142857142,
+        0.6041237113402061
+      ],
+      "design_effect": 1.041603191105826,
+      "effective_n": 466.5884322839241,
+      "n_ads": 486,
+      "n_templates": 475,
+      "point": 0.5596707818930041
+    },
+    "2024|title cue": {
+      "cluster_ci": [
+        0.31883252818035424,
+        0.4855072463768116
+      ],
+      "design_effect": 1.0418661109942489,
+      "effective_n": 131.49482313928172,
+      "n_ads": 137,
+      "n_templates": 133,
+      "point": 0.40145985401459855
+    },
+    "2026|platform level": {
+      "cluster_ci": [
+        0.49105278508589184,
+        0.5843661210429707
+      ],
+      "design_effect": 1.1298998892089485,
+      "effective_n": 432.7817045299054,
+      "n_ads": 489,
+      "n_templates": 471,
+      "point": 0.5378323108384458
+    },
+    "2026|title cue": {
+      "cluster_ci": [
+        0.3537832310838446,
+        0.44668008048289737
+      ],
+      "design_effect": 1.147606453877961,
+      "effective_n": 431.3325341865317,
+      "n_ads": 495,
+      "n_templates": 466,
+      "point": 0.4
+    }
+  },
+  "trend_all_routes_unweighted": {
+    "ok": true,
+    "or_ci": [
+      1.0029887377693005,
+      1.204490768354629
+    ],
+    "or_per_year": 1.0991317825478364,
+    "p_value": 0.04298424686827703
+  },
+  "trend_title_cue": {
+    "ok": true,
+    "or_ci": [
+      1.1060435349738744,
+      1.3898157460160794
+    ],
+    "or_per_year": 1.2398373767095332,
+    "p_value": 0.00022434007742490924
+  },
+  "years": {
+    "2019": {
+      "cluster_ci": [
+        0.0,
+        0.17142857142857143
+      ],
+      "n_ads": 46,
+      "n_templates": 31,
+      "point": 0.06521739130434782,
+      "weights": {
+        "title cue": 1.0
+      }
+    },
+    "2024": {
+      "cluster_ci": [
+        0.4926283069905216,
+        0.5724847114824361
+      ],
+      "n_ads": 623,
+      "n_templates": 608,
+      "point": 0.5328785728456104,
+      "weights": {
+        "platform level": 0.830655129789864,
+        "title cue": 0.16934487021013597
+      }
+    },
+    "2026": {
+      "cluster_ci": [
+        0.4655944480019618,
+        0.5385798283841883
+      ],
+      "n_ads": 984,
+      "n_templates": 936,
+      "point": 0.5024744809232905,
+      "weights": {
+        "platform level": 0.7434721242060691,
+        "title cue": 0.2565278757939308
+      }
+    }
+  }
+}

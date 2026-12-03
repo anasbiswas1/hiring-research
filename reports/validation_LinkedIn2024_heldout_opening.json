@@ -1,0 +1,18 @@
+{
+  "agreement": 0.9,
+  "block": "LinkedIn2024_heldout",
+  "design": "20 rated 1 and 20 rated 0 by the final rater, drawn from the 601 rated 2024 pool advertisements outside the first validation sample; labelled from title and opening only, rater output hidden",
+  "fn": 0,
+  "fp": 4,
+  "human_positive": 16,
+  "kappa": 0.8,
+  "model": "claude-sonnet-5-5",
+  "n": 40,
+  "precision": 0.8,
+  "prompt_version": "rubric-v2",
+  "rater_positive": 20,
+  "recall": 1.0,
+  "seed": 11,
+  "tn": 20,
+  "tp": 16
+}
