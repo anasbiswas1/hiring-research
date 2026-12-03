@@ -170,7 +170,8 @@ class RatingCache:
                 if (model is None or r["model"] == model)
                 and (prompt_version is None or r["prompt_version"] == prompt_version)]
         cols = ["model", "prompt_version", "ad_id", "pass", "verdict_raw", "verdict",
-                "served_model", "input_tokens", "output_tokens", "stop_reason", "timestamp"]
+                "served_model", "input_tokens", "output_tokens", "stop_reason", "timestamp",
+                "item", "quote", "quote_found"]
         return pd.DataFrame(rows, columns=cols) if rows else pd.DataFrame(columns=cols)
 
 
@@ -324,6 +325,12 @@ class _FakeMessages:
             raise ConnectionError("simulated transient failure")
         text = kw["messages"][0]["content"]
         body = re.split(r"Advertisement( \(opening\))?:", text, maxsplit=1)[-1]
+        if "ITEM:" in text:  # verification form: quote the first sentence that carries a cue
+            body = body.split(VERIFY_INSTRUCTION, 1)[0]
+            for sent in re.split(r"(?<=[.!?])\s+", body):
+                if _FAKE_CUES.search(sent):
+                    return _FakeResponse(f"ITEM: 1\nQUOTE: {sent.strip()[:200]}", kw["model"], estimate_tokens(text))
+            return _FakeResponse("ITEM: NONE\nQUOTE: NONE", kw["model"], estimate_tokens(text))
         return _FakeResponse("YES" if _FAKE_CUES.search(body) else "NO", kw["model"], estimate_tokens(text))
 
 
@@ -332,3 +339,154 @@ class FakeClient:
 
     def __init__(self, flaky_every=0):
         self.messages = _FakeMessages(flaky_every)
+
+
+# --------------------------------------------------------------------------- #
+# Verification pass (notebook 07): one call per advertisement the rater marked YES.
+# The model must quote the sentence that assigns the responsibility and name the item;
+# a YES survives only when the quoted sentence is found in the advertisement.
+# --------------------------------------------------------------------------- #
+VERIFY_VERSION = "verify-v1"
+VERIFY_MAX_TOKENS = 160
+VERIFY_SYSTEM = (
+    "You read job advertisements for a research study of entry-level software roles. "
+    "You answer in exactly the form requested and nothing else."
+)
+VERIFY_INSTRUCTION = (
+    "This advertisement was judged to ask the candidate for at least one of the six responsibilities. "
+    "Check that judgement under the rules above. Quote verbatim the single sentence or bullet (at most 40 words) "
+    "that assigns the responsibility to the candidate, and give the item number. The quoted sentence must itself "
+    "assign the responsibility to the candidate: a list of lifecycle activities (design, develop, test, deploy, "
+    "maintain), a description of the company, the team or the programme, a skills or experience requirement, or a "
+    "sentence about what the candidate will learn, help with or assist does not qualify. If no sentence qualifies, "
+    "answer NONE.\n\nAnswer in exactly this form:\nITEM: <1-6 or NONE>\nQUOTE: <the sentence, or NONE>"
+)
+
+
+def verify_message(title: str, desc: str, n_chars: int = TEXT_CHARS) -> str:
+    return ("The six responsibilities ordinarily expected of more senior staff:\n\n"
+            f"{RUBRIC}\n\n{RULES}\n\n" + opening(title, desc, n_chars) + "\n\n" + VERIFY_INSTRUCTION)
+
+
+def verify_request_kwargs(model: str, title: str, desc: str, n_chars: int = TEXT_CHARS) -> dict:
+    kw = request_kwargs(model, title, desc, n_chars)
+    kw["max_tokens"] = VERIFY_MAX_TOKENS
+    kw["system"] = VERIFY_SYSTEM
+    kw["messages"] = [{"role": "user", "content": verify_message(title, desc, n_chars)}]
+    return kw
+
+
+def parse_verification(text: str):
+    """Return (item, quote): item 1..6, 0 for NONE, None when the form was not followed; quote a string or None."""
+    t = (text or "").strip()
+    m_item = re.search(r"ITEM:\s*([1-6]|NONE)", t, re.I)
+    if not m_item:
+        return None, None
+    if m_item.group(1).upper() == "NONE":
+        return 0, None
+    m_quote = re.search(r"QUOTE:\s*(.+)", t, re.I | re.S)
+    quote = m_quote.group(1).strip().strip('"\u201c\u201d\'').strip() if m_quote else None
+    if not quote or quote.upper() == "NONE":
+        return int(m_item.group(1)), None
+    return int(m_item.group(1)), quote
+
+
+def _norm(s: str) -> str:
+    return re.sub(r"[^a-z0-9 ]+", " ", re.sub(r"\s+", " ", str(s).lower())).strip()
+
+
+def quote_in_text(quote: str, text: str, min_ratio: float = 0.8) -> bool:
+    """True when the quote appears in the text after normalisation; small transcription slips are tolerated.
+
+    Exact match first; otherwise the best token window of the text is compared with the quote's tokens and
+    must match at least `min_ratio` of them in order.
+    """
+    import difflib
+    q, t = _norm(quote), _norm(text)
+    if not q:
+        return False
+    if q in t:
+        return True
+    qt, tt = q.split(), t.split()
+    if not qt or not tt:
+        return False
+    w = len(qt) + 3
+    best = 0.0
+    for i in range(0, max(1, len(tt) - len(qt) + 1)):
+        sm = difflib.SequenceMatcher(None, qt, tt[i:i + w], autojunk=False)
+        r = sum(b.size for b in sm.get_matching_blocks()) / len(qt)
+        if r > best:
+            best = r
+            if best >= min_ratio:
+                return True
+    return best >= min_ratio
+
+
+def verify_pass(client, ads: pd.DataFrame, cache: RatingCache, model: str = MODEL,
+                n_chars: int = TEXT_CHARS, only_ad_ids=None, limit: int | None = None,
+                pass_no: int = 1, progress_every: int = 25) -> int:
+    """One verification call per advertisement, cached under VERIFY_VERSION. Returns the calls made."""
+    todo = ads
+    if only_ad_ids is not None:
+        todo = todo[todo.ad_id.isin(set(only_ad_ids))]
+    todo = todo[[not cache.has(model, VERIFY_VERSION, a, pass_no) for a in todo.ad_id]]
+    if limit is not None:
+        todo = todo.head(limit)
+    n_calls = 0
+    for i, r in enumerate(todo.itertuples(index=False), start=1):
+        res = call_once(client, verify_request_kwargs(model, r.title, r.desc, n_chars))
+        item, quote = parse_verification(res.text)
+        found = bool(quote) and quote_in_text(quote, opening(r.title, r.desc, n_chars))
+        verified = (item is not None) and item > 0 and found
+        cache.add({
+            "model": model, "prompt_version": VERIFY_VERSION, "ad_id": r.ad_id, "pass": int(pass_no),
+            "verdict_raw": res.text.strip()[:400], "verdict": None if item is None else ("YES" if verified else "NO"),
+            "served_model": res.served_model, "input_tokens": res.input_tokens,
+            "output_tokens": res.output_tokens, "stop_reason": res.stop_reason,
+            "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "item": item, "quote": quote, "quote_found": bool(found),
+        })
+        n_calls += 1
+        if progress_every and i % progress_every == 0:
+            print(f"  verification: {i}/{len(todo)} calls")
+    return n_calls
+
+
+def _first(s):
+    for x in s:
+        if pd.notna(x):
+            return x
+    return None
+
+
+def verified_labels(fin: pd.DataFrame, cache: RatingCache, model: str = MODEL) -> pd.DataFrame:
+    """Attach the verification to the rater's final labels.
+
+    final_verified = 1 when final == 1 and the verification quoted a qualifying sentence found in the text;
+    0 when final == 0 or the verification found no such sentence; missing when final == 1 and no parseable
+    verification exists (excluded downstream, never counted as NO).
+    """
+    v = cache.frame(model, VERIFY_VERSION)
+    if len(v):
+        v = v.sort_values("pass").groupby("ad_id").agg(verify_verdict=("verdict", _first), item=("item", _first),
+                                                        quote=("quote", _first), quote_found=("quote_found", lambda s: bool(_first(s) or False)),
+                                                        verify_calls=("pass", "size"))
+        out = fin.merge(v, left_on="ad_id", right_index=True, how="left")
+    else:
+        out = fin.copy()
+        for c in ("verify_verdict", "item", "quote", "quote_found", "verify_calls"):
+            out[c] = pd.NA
+
+    def _fv(row):
+        if pd.isna(row.final):
+            return pd.NA
+        if int(row.final) == 0:
+            return 0
+        v = row.verify_verdict if isinstance(row.verify_verdict, str) else None
+        if v == "YES":
+            return 1
+        if v == "NO":
+            return 0
+        return pd.NA
+    out["final_verified"] = out.apply(_fv, axis=1)
+    return out

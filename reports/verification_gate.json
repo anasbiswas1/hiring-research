@@ -1,0 +1,130 @@
+{
+  "all_labelled": {
+    "rater": {
+      "agreement": 0.8881578947368421,
+      "fn": 3,
+      "fp": 14,
+      "human_positive": 58,
+      "kappa": 0.7713274336283187,
+      "n": 152,
+      "precision": 0.7971014492753623,
+      "rater_positive": 69,
+      "recall": 0.9482758620689655,
+      "tn": 80,
+      "tp": 55
+    },
+    "verified": {
+      "agreement": 0.875,
+      "fn": 5,
+      "fp": 14,
+      "human_positive": 58,
+      "kappa": 0.7427858924118276,
+      "n": 152,
+      "precision": 0.7910447761194029,
+      "rater_positive": 67,
+      "recall": 0.9137931034482759,
+      "tn": 80,
+      "tp": 53
+    }
+  },
+  "by_year_route": {
+    "2019|title cue": {
+      "n": 46,
+      "rater": {
+        "agreement": 0.9565217391304348,
+        "fn": 1,
+        "fp": 1,
+        "human_positive": 3,
+        "kappa": 0.6434108527131783,
+        "n": 46,
+        "precision": 0.6666666666666666,
+        "rater_positive": 3,
+        "recall": 0.6666666666666666,
+        "tn": 42,
+        "tp": 2
+      },
+      "verified": {
+        "agreement": 0.9565217391304348,
+        "fn": 1,
+        "fp": 1,
+        "human_positive": 3,
+        "kappa": 0.6434108527131783,
+        "n": 46,
+        "precision": 0.6666666666666666,
+        "rater_positive": 3,
+        "recall": 0.6666666666666666,
+        "tn": 42,
+        "tp": 2
+      }
+    },
+    "2024|platform level": {
+      "n": 87,
+      "rater": {
+        "agreement": 0.896551724137931,
+        "fn": 2,
+        "fp": 7,
+        "human_positive": 54,
+        "kappa": 0.7736339982653947,
+        "n": 87,
+        "precision": 0.8813559322033898,
+        "rater_positive": 59,
+        "recall": 0.9629629629629629,
+        "tn": 26,
+        "tp": 52
+      },
+      "verified": {
+        "agreement": 0.8735632183908046,
+        "fn": 4,
+        "fp": 7,
+        "human_positive": 54,
+        "kappa": 0.7266495287060841,
+        "n": 87,
+        "precision": 0.8771929824561403,
+        "rater_positive": 57,
+        "recall": 0.9259259259259259,
+        "tn": 26,
+        "tp": 50
+      }
+    },
+    "2024|title cue": {
+      "n": 19,
+      "rater": {
+        "agreement": 0.6842105263157895,
+        "fn": 0,
+        "fp": 6,
+        "human_positive": 1,
+        "kappa": 0.17391304347826095,
+        "n": 19,
+        "precision": 0.14285714285714285,
+        "rater_positive": 7,
+        "recall": 1.0,
+        "tn": 12,
+        "tp": 1
+      },
+      "verified": {
+        "agreement": 0.6842105263157895,
+        "fn": 0,
+        "fp": 6,
+        "human_positive": 1,
+        "kappa": 0.17391304347826095,
+        "n": 19,
+        "precision": 0.14285714285714285,
+        "rater_positive": 7,
+        "recall": 1.0,
+        "tn": 12,
+        "tp": 1
+      }
+    }
+  },
+  "calls": 88,
+  "decision": "verification not adopted: no false positive withdrawn in the junior-titled stratum, two true positives withdrawn in the label-only stratum; the junior-titled strata are read in full by hand instead (notebook 08)",
+  "input_tokens": 184573,
+  "model": "claude-sonnet-5-5",
+  "n_labelled_compared": 152,
+  "output_tokens": 4467,
+  "served_models": [
+    "claude-sonnet-5-5"
+  ],
+  "usd_at_list_price": 0.414,
+  "verify_version": "verify-v1"
+}
