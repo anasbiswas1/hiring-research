@@ -40,3 +40,8 @@ MIT
 - `reports/validation_fulltext_*.json`, `validation_fulltext_labels.csv`, `validation_fulltext_fresh_heldout_2024.csv`: agreement with full-text labels on the development set, the earlier held-out set and a fresh held-out set drawn before the run.
 - `reports/table2_fulltext.csv`, `results_fulltext.json`, `figures/fig2_prevalence_fulltext.png`: the paper's Table II and Fig. 2.
 - `reports/validation_*_opening.*`, `ablation_rubric_v1.json`: the opening-window held-out record and the no-rules ablation, kept for the paper's ablation table.
+
+## Hand-reading samples (notebook 08)
+- `reports/validation_platform_2026_key.csv`: 150 of the 489 rated platform-level 2026 advertisements (seed 29, excluding the fresh sample), read by hand under `labelling/PROTOCOL.md`; texts in `Hiring_Research/labelling/platform_2026_texts.csv`.
+- `reports/validation_platform_2024_key.csv`: 150 of the 487 rated platform-level 2024 advertisements (seed 23). `reports/validation_monster_2019_key.csv`: all 46 rated Monster 2019 advertisements.
+- Together with `validation_junior_2026_key.csv` (150 junior-titled 2026, seed 19), `validation_fresh_2026_key.csv` (40, seed 17) and the 137 junior-titled 2024 advertisements, these are the hand-read sets behind the paper's Table II (notebook 09).
