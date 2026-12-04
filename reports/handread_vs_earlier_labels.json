@@ -1,0 +1,31 @@
+{
+  "agreement_inclusive": 0.8936,
+  "agreement_strict": 0.8404,
+  "earlier_no_protocol_yes": 1,
+  "earlier_yes": 25,
+  "earlier_yes_protocol_no": 9,
+  "n_overlap": 94,
+  "note": "The earlier labels were development labels for the rubric, read before the protocol was written; where they differ, the protocol label stands.",
+  "per_stratum": {
+    "2019|title cue": {
+      "agreement_inclusive": 0.9565,
+      "earlier_yes": 3,
+      "n": 46,
+      "protocol_yes": 1
+    },
+    "2024|platform level": {
+      "agreement_inclusive": 0.7586,
+      "earlier_yes": 21,
+      "n": 29,
+      "protocol_yes": 14
+    },
+    "2024|title cue": {
+      "agreement_inclusive": 0.9474,
+      "earlier_yes": 1,
+      "n": 19,
+      "protocol_yes": 2
+    }
+  },
+  "protocol_yes_inclusive": 17,
+  "protocol_yes_strict": 12
+}

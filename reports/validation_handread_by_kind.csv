@@ -1,0 +1,16 @@
+year,route,kind,n,hand_yes_inclusive,hand_yes_strict,rater_yes,precision_inclusive,recall_inclusive
+2019,title cue,job,17,1,1,3,0.333,1.0
+2019,title cue,short,5,0,0,0,0.0,0.0
+2019,title cue,training,24,0,0,0,0.0,0.0
+2024,platform level,job,114,49,30,74,0.662,1.0
+2024,platform level,short,27,0,0,6,0.0,0.0
+2024,title cue,intern,53,1,1,16,0.062,1.0
+2024,title cue,job,75,23,12,37,0.595,0.957
+2024,title cue,short,4,0,0,0,0.0,0.0
+2024,title cue,training,4,0,0,1,0.0,0.0
+2026,platform level,job,125,45,24,79,0.57,1.0
+2026,platform level,short,29,1,1,7,0.143,1.0
+2026,title cue,intern,64,3,0,17,0.118,0.667
+2026,title cue,job,94,24,15,48,0.5,1.0
+2026,title cue,short,4,0,0,0,0.0,0.0
+2026,title cue,training,9,0,0,1,0.0,0.0

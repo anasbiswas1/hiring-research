@@ -45,3 +45,10 @@ MIT
 - `reports/validation_platform_2026_key.csv`: 150 of the 489 rated platform-level 2026 advertisements (seed 29, excluding the fresh sample), read by hand under `labelling/PROTOCOL.md`; texts in `Hiring_Research/labelling/platform_2026_texts.csv`.
 - `reports/validation_platform_2024_key.csv`: 150 of the 487 rated platform-level 2024 advertisements (seed 23). `reports/validation_monster_2019_key.csv`: all 46 rated Monster 2019 advertisements.
 - Together with `validation_junior_2026_key.csv` (150 junior-titled 2026, seed 19), `validation_fresh_2026_key.csv` (40, seed 17) and the 137 junior-titled 2024 advertisements, these are the hand-read sets behind the paper's Table II (notebook 09).
+
+## The hand-read Table II (notebook 09, the paper's final numbers)
+- `labelling/PROTOCOL.md`: the reading protocol (six responsibilities, exclusions, flags). `reports/handread_labels.csv`: every hand label (set, fid, ad_id, year, route, title, label, items, flags, evidence).
+- `reports/handread_composition.csv`: what each stratum contains (internships, training programmes, short notes, leaks, borderline readings).
+- `reports/table2_handread.csv`, `results_handread.json`, `figures/fig2_prevalence_handread.png`: Table II and Fig. 2 on the hand labels, strict and inclusive, template-corrected intervals, year figures weighted by pool size.
+- `reports/validation_handread.json`, `validation_handread_by_kind.csv`, `handread_vs_rater.csv`: the full-text rater against the hand labels per stratum and per kind of posting (recall, precision, the gap in points).
+- `reports/handread_vs_earlier_labels.json`: the protocol labels against the earlier development labels on the advertisements both cover.

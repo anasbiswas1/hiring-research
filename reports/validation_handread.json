@@ -1,0 +1,172 @@
+{
+  "all": {
+    "inclusive": {
+      "agreement": 0.7747,
+      "fn": 2,
+      "fp": 144,
+      "human_positive": 147,
+      "kappa": 0.5211,
+      "n": 648,
+      "precision": 0.5017,
+      "rater_positive": 289,
+      "recall": 0.9864,
+      "tn": 357,
+      "tp": 145
+    },
+    "strict": {
+      "agreement": 0.6836,
+      "fn": 0,
+      "fp": 205,
+      "human_positive": 84,
+      "kappa": 0.3123,
+      "n": 648,
+      "precision": 0.2907,
+      "rater_positive": 289,
+      "recall": 1.0,
+      "tn": 359,
+      "tp": 84
+    }
+  },
+  "per_stratum": {
+    "2019|title cue": {
+      "inclusive": {
+        "agreement": 0.9565,
+        "fn": 0,
+        "fp": 2,
+        "human_positive": 1,
+        "kappa": 0.4831,
+        "n": 46,
+        "precision": 0.3333,
+        "rater_positive": 3,
+        "recall": 1.0,
+        "tn": 43,
+        "tp": 1
+      },
+      "strict": {
+        "agreement": 0.9565,
+        "fn": 0,
+        "fp": 2,
+        "human_positive": 1,
+        "kappa": 0.4831,
+        "n": 46,
+        "precision": 0.3333,
+        "rater_positive": 3,
+        "recall": 1.0,
+        "tn": 43,
+        "tp": 1
+      }
+    },
+    "2024|platform level": {
+      "inclusive": {
+        "agreement": 0.7801,
+        "fn": 0,
+        "fp": 31,
+        "human_positive": 49,
+        "kappa": 0.5776,
+        "n": 141,
+        "precision": 0.6125,
+        "rater_positive": 80,
+        "recall": 1.0,
+        "tn": 61,
+        "tp": 49
+      },
+      "strict": {
+        "agreement": 0.6454,
+        "fn": 0,
+        "fp": 50,
+        "human_positive": 30,
+        "kappa": 0.3417,
+        "n": 141,
+        "precision": 0.375,
+        "rater_positive": 80,
+        "recall": 1.0,
+        "tn": 61,
+        "tp": 30
+      }
+    },
+    "2024|title cue": {
+      "inclusive": {
+        "agreement": 0.7647,
+        "fn": 1,
+        "fp": 31,
+        "human_positive": 24,
+        "kappa": 0.4571,
+        "n": 136,
+        "precision": 0.4259,
+        "rater_positive": 54,
+        "recall": 0.9583,
+        "tn": 81,
+        "tp": 23
+      },
+      "strict": {
+        "agreement": 0.6985,
+        "fn": 0,
+        "fp": 41,
+        "human_positive": 13,
+        "kappa": 0.2766,
+        "n": 136,
+        "precision": 0.2407,
+        "rater_positive": 54,
+        "recall": 1.0,
+        "tn": 82,
+        "tp": 13
+      }
+    },
+    "2026|platform level": {
+      "inclusive": {
+        "agreement": 0.7403,
+        "fn": 0,
+        "fp": 40,
+        "human_positive": 46,
+        "kappa": 0.5039,
+        "n": 154,
+        "precision": 0.5349,
+        "rater_positive": 86,
+        "recall": 1.0,
+        "tn": 68,
+        "tp": 46
+      },
+      "strict": {
+        "agreement": 0.6039,
+        "fn": 0,
+        "fp": 61,
+        "human_positive": 25,
+        "kappa": 0.2657,
+        "n": 154,
+        "precision": 0.2907,
+        "rater_positive": 86,
+        "recall": 1.0,
+        "tn": 68,
+        "tp": 25
+      }
+    },
+    "2026|title cue": {
+      "inclusive": {
+        "agreement": 0.7602,
+        "fn": 1,
+        "fp": 40,
+        "human_positive": 27,
+        "kappa": 0.4318,
+        "n": 171,
+        "precision": 0.3939,
+        "rater_positive": 66,
+        "recall": 0.963,
+        "tn": 104,
+        "tp": 26
+      },
+      "strict": {
+        "agreement": 0.7018,
+        "fn": 0,
+        "fp": 51,
+        "human_positive": 15,
+        "kappa": 0.2654,
+        "n": 171,
+        "precision": 0.2273,
+        "rater_positive": 66,
+        "recall": 1.0,
+        "tn": 105,
+        "tp": 15
+      }
+    }
+  }
+}

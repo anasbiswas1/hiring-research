@@ -173,3 +173,52 @@ def summary(res: dict) -> dict:
     for y, s in res["years"].items():
         out["years"][str(y)] = {k: (list(v) if isinstance(v, tuple) else v) for k, v in s.items()}
     return out
+
+
+def fig2_handread(res_inclusive: dict, res_strict: dict, path: Path, dpi: int = 600) -> None:
+    """Hand-read shares by year, one panel per selection route; strict (filled) and inclusive (hollow).
+
+    Two-column width (7.0 in) and short (2.0 in). Both results come from `compute` on the hand
+    labels, strict = borderline readings counted as no, inclusive = counted as yes.
+    """
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams["font.family"] = _serif_font()
+    xs = {2019: 0.0, 2024: 1.5, 2026: 2.6}
+    panels = [("title cue", "(a) junior word in the title"), ("platform level", "(b) platform experience level only")]
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.0), sharey=True)
+    allhi = [100 * s["cluster_ci"][1] for s in res_inclusive["strata"].values()]
+    ymax = int(min(100, 10 * (-(-(max(allhi) + 8) // 10))))
+    for ax, (route, title) in zip(axes, panels):
+        ax.axvspan(0.85, 3.15, color="#f0eee8", lw=0, zorder=0)
+        ax.text(3.08, ymax - 1.0, "generative-AI era", ha="right", va="top", fontsize=6.5, color="#555555")
+        labels = []
+        for res, fill, dx, lab in ((res_strict, True, -0.1, "strict reading"), (res_inclusive, False, 0.1, "inclusive reading")):
+            first = True
+            for (y, r), s in sorted(res["strata"].items()):
+                if r != route:
+                    continue
+                p, (lo, hi) = 100 * s["point"], (100 * s["cluster_ci"][0], 100 * s["cluster_ci"][1])
+                ax.errorbar(xs[y] + dx, p, yerr=[[p - lo], [hi - p]], fmt="o", color="#2f5fc4",
+                            mfc="#2f5fc4" if fill else "white", ms=4.5, capsize=3, lw=1.2, capthick=1.0,
+                            label=lab if first else None, zorder=3)
+                ax.text(xs[y] + dx + (-0.1 if fill else 0.1), p, f"{p:.0f}%", va="center",
+                        ha="right" if fill else "left", fontsize=6.5)
+                first = False
+                if fill:
+                    labels.append((xs[y], f"{y} {SOURCE_LABEL.get(y, '')}\nn = {s['n_ads']}"))
+        ax.set_xticks([x for x, _ in labels])
+        ax.set_xticklabels([t for _, t in labels], fontsize=7)
+        ax.set_xlim(-0.45, 3.15)
+        ax.set_ylim(0, ymax)
+        ax.set_title(title, fontsize=8, loc="left")
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        ax.tick_params(labelsize=7.5, length=2.5)
+        ax.grid(axis="y", color="#e6e6e6", lw=0.5, zorder=0)
+    axes[0].set_ylabel("Advertisements asking (%)", fontsize=7.5)
+    axes[0].legend(fontsize=7, loc="upper left", frameon=False, handletextpad=0.3)
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=dpi, bbox_inches="tight", pad_inches=0.02)
+    plt.close(fig)

@@ -169,3 +169,21 @@ def test_pick_column_and_parquet_schema(tmp_path):
         fetch.pick_column(cols, fetch.LEVEL_CANDIDATES, what="level")
     pd.DataFrame({"title": ["a"], "description": ["b"]}).to_parquet(tmp_path / "x.parquet")
     assert fetch.parquet_columns(tmp_path / "x.parquet") == ["title", "description"]
+
+
+def test_handread_figure(tmp_path):
+    frames = []
+    for y, n in [(2019, 20), (2024, 40), (2026, 30)]:
+        a = _toy_ads(n=n, seed=y).assign(year=y)
+        a["final"] = [(i % 4 == 0) for i in range(n)]
+        a["why"] = ["title cue" if i % 2 else "platform level" for i in range(n)]
+        if y == 2019:
+            a["why"] = "title cue"
+        frames.append(a)
+    allads = pd.concat(frames, ignore_index=True)
+    strict = allads.copy()
+    strict["final"] = [(i % 8 == 0) for i in range(len(strict))]
+    r_i = results.compute(allads[["ad_id", "year", "why", "final"]], allads, n_boot=100, seed=7)
+    r_s = results.compute(strict[["ad_id", "year", "why", "final"]], strict, n_boot=100, seed=7)
+    results.fig2_handread(r_i, r_s, tmp_path / "fig2h.png", dpi=100)
+    assert (tmp_path / "fig2h.png").exists()
